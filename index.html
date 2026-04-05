@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #fff5f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+}
+
+h1 {
+    font-weight: 600;
+    color: #ff8a71;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+
+/* Contenedor de entrada */
+#taskInput {
+    padding: 14px 20px;
+    width: 280px;
+    border: 2px solid #ffe0d8;
+    border-radius: 25px; /* Bordes extra redondeados */
+    outline: none;
+    transition: border-color 0.3s;
+    font-size: 1rem;
+}
+
+#taskInput:focus {
+    border-color: #ff8a71;
+}
+
+/* Botón con estilo tipo "píldora" */
+#addTaskBtn {
+    margin-top: 15px;
+    padding: 12px 30px;
+    background-color: #ff8a71;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 138, 113, 0.3);
+    transition: transform 0.2s, background 0.3s;
+}
+
+#addTaskBtn:hover {
+    background-color: #ff7657;
+    transform: translateY(-2px); /* Pequeño salto al pasar el mouse */
+}
+
+/* La lista de tareas */
+#taskList {
+    list-style: none;
+    padding: 0;
+    width: 350px;
+    margin-top: 30px;
+}
+
+#taskList li {
+    background: #ffffff;
+    margin-bottom: 12px;
+    padding: 15px 20px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    border-left: 5px solid #ff8a71; /* Detalle de color lateral */
+    animation: fadeIn 0.4s ease;
+}
+
+/* Pequeña animación para que aparezcan suavemente */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+<body>
+    <h1>Task Manager</h1>
+
+    <input type="text" id="taskInput" placeholder="Escribe una nueva tarea"> <!--ID para JS-->
+
+    <button id="addTaskBtn">Agregar tarea</button><!--ID para JS-->
+
+    <ul id="taskList"><!--Lista donde aparecerán las tareas-->
+        <li>Estudiar JS</li><!--Ejemplo-->
+    </ul>
+<script>
+    const inputTarea = document.getElementById('taskInput');
+    const botonAgregar = document.getElementById('addTaskBtn');
+    const listaTareas = document.getElementById('taskList');
+    botonAgregar.addEventListener('click', function(){
+        const texto = inputTarea.value;
+        if (texto===""){
+            alert('Escribe tu tarea aquí');
+            return;
+        }
+        const nuevaTarea = document.createElement('li')
+        nuevaTarea.textContent = texto;
+        nuevaTarea.addEventListener('click', function(){
+            nuevaTarea.remove();
+        });
+        listaTareas.appendChild(nuevaTarea);
+        inputTarea.value = "";
+    })
+    inputTarea.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+        botonAgregar.click();
+    }
+});
+</script>
+</body>
+</html>
