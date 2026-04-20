@@ -1,0 +1,53 @@
+Docente: Ing. MSC Axel Daniela Campero
+
+Guía Paso a Paso: Backend con Express (GET y POST)
+1.Código base del servidor (index.ts)
+Copia y pega este código EXACTAMENTE en backend/src/index.ts:
+const express = require("express");
+const app = express();
+const PORT = 3000;
+app.use(express.json());
+let tasks = [
+{ id: 1, title: "Study Express", completed: false },
+{ id: 2, title: "Build backend", completed: true }
+];
+app.get("/", (req, res) => {
+res.send("Backend is working!");
+});
+app.get("/tasks", (req, res) => {
+res.json(tasks);
+});
+app.post("/tasks", (req, res) => {
+const newTask = {
+id: req.body.id,
+title: req.body.title,
+completed: req.body.completed
+};
+tasks.push(newTask);
+res.json(newTask);
+});
+app.listen(PORT, () => {
+console.log(`Server running on port ${PORT}`);
+});
+
+3. Ejecutar el servidor
+En la terminal, dentro de la carpeta backend, ejecuta:
+npm run dev
+Debes ver en la terminal:
+Server running on port 3000
+4. Probar GET /tasks
+Abre el navegador y escribe:
+http://localhost:3000/tasks
+Debes ver un arreglo JSON con las tareas.
+5. Probar POST /tasks (agregar tarea)
+Abre una nueva terminal y ejecuta el siguiente comando:
+curl -X POST http://localhost:3000/tasks \
+-H "Content-Type: application/json" \
+-d '{"id":3,"title":"New task","completed":false}'
+Debes recibir como respuesta el nuevo objeto creado.
+6. Verificar que la tarea se agregó
+Vuelve al navegador y recarga:
+http://localhost:3000/tasks
+Deberías ver la nueva tarea agregada en la lista.
+
+

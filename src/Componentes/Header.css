@@ -1,0 +1,17 @@
+.header-container {
+  padding: 1.75rem 1.5rem;
+  background: transparent;
+  text-align: center;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.header-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, var(--primary-color), #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
