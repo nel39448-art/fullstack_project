@@ -20,7 +20,7 @@ function App() {
     fetch(`${API_URL}/tasks`)
       .then((response) => response.json())
       .then((data) => {
-        setTasks(data);
+        if (Array.isArray(data)) setTasks(data);
       })
       .catch((error) => {
         console.error("Error al obtener tareas:", error);
