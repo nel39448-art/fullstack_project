@@ -97,7 +97,7 @@ function App() {
         totalTasks={tasks.length} 
         completedTasks={completedCount} 
       />
-    </div>
+    ...
   );
 }
 
